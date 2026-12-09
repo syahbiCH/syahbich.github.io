@@ -46,7 +46,7 @@ body {
     background-color: var(--bg-color);
     color: var(--text-main);
     min-height: 100vh;
-    padding: 20px;
+    padding: 0 0 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -54,16 +54,16 @@ body {
 
 .navbar {
     width: 100%;
-    max-width: 1200px;
+    max-width: none;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 15px 20px;
-    background-color: var(--card-bg);
-    border: var(--border-width) solid var(--border-color);
-    border-radius: 12px;
+    background-color: #222222;
+    border-radius: 0;
     margin-bottom: 24px;
     box-shadow: var(--shadow);
+    color: #FFFFFF;
 }
 
 .navbar-title {
@@ -282,4 +282,59 @@ footer {
     margin-top: 40px;
     font-size: 0.8rem;
     color: var(--text-muted);
+}
+
+#themeText,#themeIcon{
+    color: #FFFFFF;
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toggle-btn {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--table-header-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.toggle-btn:hover {
+    opacity: 0.8;
+}
+
+.toggle-btn i {
+    transition: transform 0.3s ease;
+}
+
+.table-box.open .toggle-btn i {
+    transform: rotate(180deg);   /* panah bawah jadi panah atas */
+}
+
+.collapsible {
+    display: grid;
+    grid-template-rows: 0fr;     /* tertutup */
+    transition: grid-template-rows 0.35s ease;
+}
+
+.table-box.open .collapsible {
+    grid-template-rows: 1fr;     /* terbuka */
+}
+
+.collapsible-inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.collapsible-inner .custom-table {
+    margin-top: 16px;
 }

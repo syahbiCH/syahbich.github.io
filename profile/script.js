@@ -24,3 +24,11 @@ if (savedTheme === 'dark') {
     themeIcon.className = 'fa-solid fa-sun';
     themeText.textContent = 'Light Mode';
 }
+
+document.querySelectorAll('.toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const box = btn.closest('.table-box');
+        const isOpen = box.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen);
+    });
+});
