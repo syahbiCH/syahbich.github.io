@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Meet — Share Screen</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Halaman masuk (username) -->
+  <div id="login-screen" class="screen">
+    <div class="login-card">
+      <div class="logo">Global Meet</div>
+      <p class="subtitle">Share layar dengan semua peserta dalam satu channel</p>
+
+      <div class="form-group">
+        <label for="username">Nama Anda</label>
+        <input type="text" id="username" placeholder="Masukkan nama Anda" maxlength="30" />
+      </div>
+
+      <button id="join-btn" class="btn-primary" disabled>Masuk ke Meet</button>
+
+      <p class="hint">Setelah masuk, Anda akan diarahkan ke halaman meet. Klik tombol "Share Layar" untuk mulai membagikan layar Anda ke semua peserta.</p>
+    </div>
+  </div>
+
+  <!-- Halaman meet -->
+  <div id="meet-screen" class="screen hidden">
+    <header class="meet-header">
+      <div class="meet-title">Global Meet</div>
+      <div class="meet-info" id="channel-info">Channel: Satu gabungan</div>
+      <div class="user-badge" id="user-badge"></div>
+    </header>
+
+    <main class="meet-body">
+      <!-- Area video / layar -->
+      <div class="video-grid" id="video-grid">
+        <!-- Placeholder kosong -->
+        <div class="empty-state">
+          <p>Belum ada layar yang dibagikan</p>
+          <p class="empty-sub">Mulai share layar Anda untuk dilihat oleh semua peserta</p>
+        </div>
+      </div>
+
+      <!-- Sidebar peserta -->
+      <aside class="participants-sidebar">
+        <div class="sidebar-header">
+          <h3>Peserta</h3>
+          <span class="count" id="participant-count">1</span>
+        </div>
+        <ul id="participant-list" class="participant-list">
+          <!-- Peserta akan ditambahkan di sini -->
+        </ul>
+      </aside>
+    </main>
+
+    <footer class="meet-footer">
+      <div class="controls-left">
+        <button id="screen-share-btn" class="btn-control active">
+          <span class="icon">🖥️</span>
+          <span class="label">Share Layar</span>
+        </button>
+        <button id="leave-btn" class="btn-control btn-leave">
+          <span class="icon">📞</span>
+          <span class="label">Keluar</span>
+        </button>
+      </div>
+      <div class="status-bar" id="status-bar">
+        <span id="status-text">Siap</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
