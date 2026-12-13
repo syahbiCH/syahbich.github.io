@@ -117,7 +117,7 @@ function render()
     $('count').textContent = all.length
     $('people').replaceChildren(...all.map(p => {
         const li = document.createElement('li')
-        li.textContent = p.self ? `${p.name} (Kamu)` : p.name
+        li.textContent = p.self ? `${p.name} (You)` : p.name
         if(p.self ? myStream : p.sharing) li.append(Object.assign(document.createElement('small'), {textContent: 'Sedang berbagi layar'}))
         return li
     }))
@@ -138,7 +138,7 @@ function updateTile({id, name, self, stream})
     const avatar = tile.querySelector('.avatar')
     avatar.textContent = Array.from(name)[0]
     avatar.style.background = `hsl(${[...name].reduce((n, c) => n + c.codePointAt(0) * 47, 0) % 360} 45% 45%)`
-    tile.querySelector('.name').textContent = self ? `${name} (Kamu)` : name
+    tile.querySelector('.name').textContent = self ? `${name} (You)` : name
     tile.classList.toggle('focus', focused === id)
     let video = tile.querySelector('video')
     if(!stream) {
