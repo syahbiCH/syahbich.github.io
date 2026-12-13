@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Global Meet</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a73e8'/%3E%3Cpath d='M7 10h13v12H7zM21 14l5-3v10l-5-3z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Halaman 1: masukkan nama -->
+  <main id="lobby">
+    <form id="join-form">
+      <h1>Global Meet</h1>
+      <p>Satu ruang untuk semua. Masukkan nama, lalu langsung bergabung.</p>
+      <label for="username">Nama kamu</label>
+      <input id="username" maxlength="30" autocomplete="nickname" required autofocus>
+      <button type="submit">Gabung sekarang</button>
+    </form>
+  </main>
+
+  <!-- Halaman 2: ruang meet -->
+  <div id="meet" hidden>
+    <div id="stage">
+      <div id="grid"></div>
+      <aside id="panel" hidden>
+        <h2>Orang di ruang ini</h2>
+        <ul id="people"></ul>
+      </aside>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <footer>
+      <div id="info"><span id="clock"></span> | Global Meet</div>
+      <div id="controls">
+        <button id="share" class="ctl">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M12 14V8m-3 3 3-3 3 3"/></svg>
+          <span>Bagikan layar</span>
+        </button>
+        <button id="leave" class="ctl danger">Keluar</button>
+      </div>
+      <button id="toggle-panel" class="ctl" aria-label="Daftar orang" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 10c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 7m2 4c2.500.8 4 2.800 4 6"/></svg>
+        <b id="count">1</b>
+      </button>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
